@@ -26,7 +26,7 @@ namespace AssignmentEF02.Entities
         public string? Description { get; set; }
 
         [Required]
-        public int? Top_Id { get; set; }
+        public int? TopicId { get; set; }
         public Topic Topic { get; set; }
     }
 }

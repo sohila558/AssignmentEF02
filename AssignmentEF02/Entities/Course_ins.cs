@@ -8,8 +8,8 @@ namespace AssignmentEF02.Entities
 {
     internal class Course_ins
     {
-        public int Ins_Id { get; set; }
-        public int Course_Id { get; set; }
+        public int InstructorId { get; set; }
+        public int CourseId { get; set; }
         public string? Evaluate { get; set; }
         public Instructor Instructor { get; set; }
         public Course Course { get; set; }

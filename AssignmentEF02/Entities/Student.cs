@@ -13,7 +13,7 @@ namespace AssignmentEF02.Entities
         public string LName { get; set; }
         public string Address { get; set; }
         public int? Age { get; set; }
-        public int Dept_Id { get; set; }
+        public int DepartmentId { get; set; }
         public Department Department { get; set; }
     }
 }

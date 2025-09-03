@@ -18,11 +18,21 @@ namespace AssignmentEF02.Context
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Stud_Course>().HasKey(S => new { S.Stud_Id, S.Cors_Id });
+           modelBuilder.Entity<Stud_Course>().HasKey(S => new { S.StudentId, S.CourseId });
 
             modelBuilder.Entity<Stud_Course>()
                         .Property(S => S.Grade)
                         .IsRequired();
+
+            modelBuilder.Entity<Instructor>()
+                        .HasOne(I => I.Department)
+                        .WithMany(D => D.Instructors)
+                        .HasForeignKey(I => I.Dept_Id);
+
+            modelBuilder.Entity<Department>()
+                        .HasOne(D => D.Manager)
+                        .WithMany()
+                        .HasForeignKey(D => D.Ins_Id);
 
             modelBuilder.ApplyConfiguration(new Department_Configration());
             modelBuilder.ApplyConfiguration(new Course_Ins_Configration());

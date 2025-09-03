@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AssignmentEF02.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250903184256_InitialCreate")]
+    [Migration("20250903205655_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -47,28 +47,32 @@ namespace AssignmentEF02.Migrations
                         .HasColumnType("varchar")
                         .HasColumnName("Cour_Name");
 
-                    b.Property<int?>("Top_Id")
+                    b.Property<int?>("TopicId")
                         .IsRequired()
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("TopicId");
 
                     b.ToTable("Courses");
                 });
 
             modelBuilder.Entity("AssignmentEF02.Entities.Course_ins", b =>
                 {
-                    b.Property<int>("Course_Id")
+                    b.Property<int>("CourseId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Ins_Id")
+                    b.Property<int>("InstructorId")
                         .HasColumnType("int");
 
                     b.Property<string>("Evaluate")
                         .IsRequired()
                         .HasColumnType("varchar");
 
-                    b.HasKey("Course_Id", "Ins_Id");
+                    b.HasKey("CourseId", "InstructorId");
+
+                    b.HasIndex("InstructorId");
 
                     b.ToTable("Course_Ins");
                 });
@@ -84,9 +88,9 @@ namespace AssignmentEF02.Migrations
                     b.Property<DateTime>("HiringDate")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime2")
-                        .HasDefaultValue(new DateTime(2025, 9, 3, 21, 42, 55, 912, DateTimeKind.Local).AddTicks(2289));
+                        .HasDefaultValue(new DateTime(2025, 9, 3, 23, 56, 54, 261, DateTimeKind.Local).AddTicks(4332));
 
-                    b.Property<int>("Ins_Id")
+                    b.Property<int?>("Ins_Id")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
@@ -96,17 +100,19 @@ namespace AssignmentEF02.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Ins_Id");
+
                     b.ToTable("Departments");
                 });
 
             modelBuilder.Entity("AssignmentEF02.Entities.Instructor", b =>
                 {
-                    b.Property<int>("Ins_Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasColumnName("Id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Ins_Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -129,24 +135,28 @@ namespace AssignmentEF02.Migrations
                     b.Property<decimal>("Salary")
                         .HasColumnType("money");
 
-                    b.HasKey("Ins_Id");
+                    b.HasKey("Id");
+
+                    b.HasIndex("Dept_Id");
 
                     b.ToTable("Instructors");
                 });
 
             modelBuilder.Entity("AssignmentEF02.Entities.Stud_Course", b =>
                 {
-                    b.Property<int>("Stud_Id")
+                    b.Property<int>("StudentId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Cors_Id")
+                    b.Property<int>("CourseId")
                         .HasColumnType("int");
 
                     b.Property<int?>("Grade")
                         .IsRequired()
                         .HasColumnType("int");
 
-                    b.HasKey("Stud_Id", "Cors_Id");
+                    b.HasKey("StudentId", "CourseId");
+
+                    b.HasIndex("CourseId");
 
                     b.ToTable("Stud_Course");
                 });
@@ -166,7 +176,7 @@ namespace AssignmentEF02.Migrations
                     b.Property<int?>("Age")
                         .HasColumnType("int");
 
-                    b.Property<int>("Dep_Id")
+                    b.Property<int>("DepartmentId")
                         .HasColumnType("int");
 
                     b.Property<string>("FName")
@@ -178,6 +188,8 @@ namespace AssignmentEF02.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("DepartmentId");
 
                     b.ToTable("Students");
                 });
@@ -197,6 +209,91 @@ namespace AssignmentEF02.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Topics");
+                });
+
+            modelBuilder.Entity("AssignmentEF02.Entities.Course", b =>
+                {
+                    b.HasOne("AssignmentEF02.Entities.Topic", "Topic")
+                        .WithMany()
+                        .HasForeignKey("TopicId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Topic");
+                });
+
+            modelBuilder.Entity("AssignmentEF02.Entities.Course_ins", b =>
+                {
+                    b.HasOne("AssignmentEF02.Entities.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AssignmentEF02.Entities.Instructor", "Instructor")
+                        .WithMany()
+                        .HasForeignKey("InstructorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Instructor");
+                });
+
+            modelBuilder.Entity("AssignmentEF02.Entities.Department", b =>
+                {
+                    b.HasOne("AssignmentEF02.Entities.Instructor", "Manager")
+                        .WithMany()
+                        .HasForeignKey("Ins_Id");
+
+                    b.Navigation("Manager");
+                });
+
+            modelBuilder.Entity("AssignmentEF02.Entities.Instructor", b =>
+                {
+                    b.HasOne("AssignmentEF02.Entities.Department", "Department")
+                        .WithMany("Instructors")
+                        .HasForeignKey("Dept_Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Department");
+                });
+
+            modelBuilder.Entity("AssignmentEF02.Entities.Stud_Course", b =>
+                {
+                    b.HasOne("AssignmentEF02.Entities.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AssignmentEF02.Entities.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("AssignmentEF02.Entities.Student", b =>
+                {
+                    b.HasOne("AssignmentEF02.Entities.Department", "Department")
+                        .WithMany()
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Department");
+                });
+
+            modelBuilder.Entity("AssignmentEF02.Entities.Department", b =>
+                {
+                    b.Navigation("Instructors");
                 });
 #pragma warning restore 612, 618
         }

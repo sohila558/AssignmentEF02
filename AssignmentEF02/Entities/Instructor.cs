@@ -12,7 +12,7 @@ namespace AssignmentEF02.Entities
     {
         [Key]
         [Column("Id")]
-        public int Ins_Id { get; set; }
+        public int Id { get; set; }
 
         [MaxLength(50)]
         [StringLength(50, MinimumLength = 10)]

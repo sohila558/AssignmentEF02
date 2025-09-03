@@ -13,7 +13,7 @@ namespace AssignmentEF02.Configration
     {
         public void Configure(EntityTypeBuilder<Course_ins> C)
         {
-            C.HasKey(C => new { C.Course_Id, C.Ins_Id });
+            C.HasKey(C => new { C.CourseId, C.InstructorId });
 
             C.Property(C => C.Evaluate)
              .IsRequired()

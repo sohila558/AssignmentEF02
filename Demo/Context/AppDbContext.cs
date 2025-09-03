@@ -18,6 +18,14 @@ namespace Demo.Context
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            //modelBuilder.Entity<Employee>().HasOne(E => E.Department)
+            //                               .WithOne(D => D.Manager)
+            //                               .HasForeignKey<Department>(D => D.Id);
+
+            modelBuilder.Entity<Department>().HasOne(D => D.Manager)
+                                           .WithOne(E => E.Department)
+                                           .HasForeignKey<Department>(D => D.Id);
+
             modelBuilder.ApplyConfiguration(new DepartmentConfigrations());
             modelBuilder.ApplyConfiguration(new EmployeeConfigration());
         }
